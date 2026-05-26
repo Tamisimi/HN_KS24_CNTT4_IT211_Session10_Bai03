@@ -4,16 +4,14 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+@Table(name = "products")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-public class Order {
+public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User user;
-
-    private Double totalAmount;
-    private String status; // PENDING, PAID
+    private String name;
+    private Long quantity;
+    private String sku;
 }

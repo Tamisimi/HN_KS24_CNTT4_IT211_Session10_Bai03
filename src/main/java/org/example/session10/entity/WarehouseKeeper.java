@@ -4,15 +4,13 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+@Table(name = "warehouse_keepers")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-public class UserAccount {
+public class WarehouseKeeper {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
-    @JoinColumn(name = "user_id", unique = true)
-    private User user;
-
-    private Double balance;
+    private String fullName;
+    private String staffCode;
 }
